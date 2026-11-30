@@ -1,3 +1,16 @@
 {
-  "jdownloader": ["JDownloader", "jdownloader2", "my-jdownloader", "download"]
+  "jdownloader": [
+    "JDownloader",
+    "jdownloader2",
+    "my-jdownloader",
+    "download"
+  ],
+  "sales": [
+    "sales",
+    "ventes",
+    "revenue",
+    "chiffre d'affaires",
+    "growth",
+    "chart"
+  ]
 }
