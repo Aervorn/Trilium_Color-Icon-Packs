@@ -185,6 +185,11 @@ To update a pack later: replace the note content with the new manifest and the a
 > [!NOTE]
 > **Search and capital letters (Trilium bug).** Trilium lowercases what you type but compares it with the terms of a pack **as they are written**, so a term written `Proxmox` is never found. Since release `2026.11.17-9`, every term of these packs is also listed in lowercase, which works around the bug: if a search finds nothing, update the packs first. The same bug affects any other custom icon pack whose terms contain capitals; a fix has been proposed to Trilium ([TriliumNext/Trilium#12691](https://github.com/TriliumNext/Trilium/pull/12691)).
 
+> [!WARNING]
+> **Hoisted notes and workspaces (Trilium v0.108 bug).** When a note is hoisted (a workspace, or *Hoist note*), Trilium v0.108 only looks for icon packs **inside the hoisted subtree** when it fills the icon picker. The filter menu still lists every pack, but the picker only shows the built-in Boxicons (1,635 icons). This affects every custom icon pack, not only these ones. Two workarounds:
+> - unhoist before opening the icon picker, then reload Trilium (**Ctrl+R**): the picker keeps its list until the next reload;
+> - or clone the icon packs folder into each workspace you use (*Copy*, then *Paste as clone*), then reload Trilium. A clone is the same note, so the update script keeps working.
+
 <a id="updates"></a>
 
 ## <img src="docs/icons/updates.svg" height="28" align="top"> Updates
@@ -202,6 +207,7 @@ To update a pack later: replace the note content with the new manifest and the a
 | Symptom | What to check |
 | --- | --- |
 | The packs do not appear in the icon picker | Reload Trilium (**Ctrl+R**). Check that each pack note has the `#iconPack` label and a `font/woff2` attachment with the role `file`. Protected notes are ignored by Trilium. Look at the backend log (available from the main menu, or in the `log` folder of the Trilium data directory). |
+| The filter lists the packs, but the icon picker only shows 1,635 icons | A note is hoisted (Trilium v0.108 bug): see *Hoisted notes and workspaces* in [Using the icons](#using-the-icons). |
 | Icons appear as empty squares or are missing | You are probably using Safari (no COLRv1 support). Try the desktop app, Chrome or Firefox. |
 | Right after an update, some icons are blank or wrong on a client (often a desktop app that synced while open) | Reload that client once (**Ctrl+R**): it was still using the previous pack. Since release `2026.11.18-17`, icons keep their code point from one release to the next, so only newly added icons can be missing until the reload. |
 | `Backend script execution is disabled` when running the script | Backend scripting is off (default since Trilium v0.104): enable it, see [option A](#option-a-automatic-install-and-updates-recommended), step 1. |

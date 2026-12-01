@@ -187,6 +187,11 @@ Pour mettre un pack à jour plus tard : remplacer le contenu de la note par le n
 > [!NOTE]
 > **Recherche et majuscules (bug de Trilium).** Trilium met ce que tu tapes en minuscules mais le compare aux mots-clés d'un pack **tels qu'ils sont écrits** : un mot-clé écrit `Proxmox` n'est donc jamais trouvé. Depuis la release `2026.11.17-9`, chaque mot-clé de ces packs existe aussi en minuscules, ce qui contourne le bug : si une recherche ne trouve rien, commence par mettre à jour les packs. Le même bug touche tous les autres packs d'icônes perso dont les mots-clés ont des majuscules ; un correctif a été proposé à Trilium ([TriliumNext/Trilium#12691](https://github.com/TriliumNext/Trilium/pull/12691)).
 
+> [!WARNING]
+> **Notes hoistées et espaces de travail (bug de Trilium v0.108).** Quand une note est hoistée (un espace de travail, ou *Hoist*), Trilium v0.108 ne cherche les packs d'icônes **que dans le sous-arbre hoisté** pour remplir le sélecteur. Le menu du filtre liste toujours tous les packs, mais le sélecteur n'affiche que les Boxicons intégrées (1 635 icônes). Tous les packs d'icônes personnalisés sont touchés, pas seulement ceux-ci. Deux contournements :
+> - sortir du hoist avant d'ouvrir le sélecteur, puis recharger Trilium (**Ctrl+R**) : le sélecteur garde sa liste jusqu'au prochain rechargement ;
+> - ou cloner le dossier des packs dans chaque espace de travail utilisé (*Copier*, puis *Coller comme clone*), puis recharger Trilium. Un clone est la même note, le script de mise à jour continue donc de fonctionner.
+
 <a id="mises-à-jour"></a>
 
 ## <img src="docs/icons/updates.svg" height="28" align="top"> Mises à jour
@@ -204,6 +209,7 @@ Pour mettre un pack à jour plus tard : remplacer le contenu de la note par le n
 | Symptôme | À vérifier |
 | --- | --- |
 | Les packs n'apparaissent pas dans le sélecteur | Rafraîchir Trilium (**Ctrl+R**). Vérifier que chaque note de pack a le label `#iconPack` et une pièce jointe `font/woff2` de rôle `file`. Trilium ignore les notes protégées. Consulter le journal du backend (accessible depuis le menu principal, ou dans le dossier `log` du répertoire de données de Trilium). |
+| Le filtre liste les packs, mais le sélecteur n'affiche que 1 635 icônes | Une note est hoistée (bug de Trilium v0.108) : voir *Notes hoistées et espaces de travail* dans [Utiliser les icônes](#utiliser-les-icônes). |
 | Icônes absentes ou carrés vides | Probablement Safari (pas de COLRv1). Essayer l'app de bureau, Chrome ou Firefox. |
 | Juste après une mise à jour, des icônes sont vides ou fausses sur un client (souvent une app de bureau synchronisée pendant qu'elle était ouverte) | Rafraîchir ce client une fois (**Ctrl+R**) : il utilisait encore le pack précédent. Depuis la release `2026.11.18-17`, les icônes gardent leur point de code d'une release à l'autre : seules les icônes nouvellement ajoutées peuvent manquer jusqu'au rafraîchissement. |
 | `Backend script execution is disabled` au lancement du script | Les scripts backend sont désactivés (par défaut depuis Trilium v0.104) : les activer, voir [option A](#option-a--installation-et-mises-à-jour-automatiques-recommandé), étape 1. |
