@@ -194,7 +194,7 @@ To update a pack later: replace the note content with the new manifest and the a
 
 ## <img src="docs/icons/updates.svg" height="28" align="top"> Updates
 
-- **Releases:** a GitHub Actions workflow runs on the **1st of each month** (03:23 UTC). It only builds a new release when at least one of the sources changed since the last release.
+- **Releases:** a GitHub Actions workflow runs on the **1st of each month** (03:23 UTC), with backup runs on the 2nd and 3rd in case GitHub drops the scheduled run (they stop at once when the month's run already happened or a release was already published that month). It only builds a new release when at least one of the sources changed since the last release.
 - **Option A:** the script runs once a day. When the latest release has a new version, it downloads the packs, checks their SHA-256 checksums against `release.json`, updates only the packs that changed and records the installed version in `#iconPacksVersion`. **Reload Trilium** afterwards to load the new fonts.
 - **Force a reinstall:** add `#iconPacksForce` to the script note and run it (the label is removed afterwards).
 - **Pushes** to the build scripts, to the Trilium script or to the SVG files of `custom/` also build a new release. This is how [requested icons](#requesting-or-adding-icons) are released without waiting for the 1st of the month.

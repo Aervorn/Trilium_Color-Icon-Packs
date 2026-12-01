@@ -196,7 +196,7 @@ Pour mettre un pack à jour plus tard : remplacer le contenu de la note par le n
 
 ## <img src="docs/icons/updates.svg" height="28" align="top"> Mises à jour
 
-- **Releases :** un workflow GitHub Actions tourne le **1er de chaque mois** (03:23 UTC). Il ne publie une nouvelle release que si au moins une des sources a changé depuis la précédente.
+- **Releases :** un workflow GitHub Actions tourne le **1er de chaque mois** (03:23 UTC), avec des lancements de secours le 2 et le 3 au cas où GitHub abandonnerait le lancement planifié (ils s'arrêtent aussitôt si le lancement du mois a déjà eu lieu ou si une release a déjà été publiée ce mois-ci). Il ne publie une nouvelle release que si au moins une des sources a changé depuis la précédente.
 - **Option A :** le script tourne une fois par jour. Quand la dernière release a une nouvelle version, il télécharge les packs, vérifie leurs empreintes SHA-256 par rapport à `release.json`, ne met à jour que les packs modifiés et enregistre la version installée dans `#iconPacksVersion`. **Rafraîchir Trilium** ensuite pour charger les nouvelles polices.
 - **Forcer une réinstallation :** ajouter `#iconPacksForce` à la note du script et l'exécuter (le label est retiré ensuite).
 - **Les push** sur les scripts de compilation, sur le script Trilium ou sur les SVG de `custom/` publient aussi une nouvelle release. C'est ainsi que les [icônes demandées](#demander-ou-ajouter-des-icônes) sont publiées sans attendre le 1er du mois.
