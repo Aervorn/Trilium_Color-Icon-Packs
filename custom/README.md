@@ -32,6 +32,7 @@ Only add icons you are allowed to redistribute: your own drawings, or icons unde
 | --- | --- | --- |
 | `flux.svg` | Own app (Aervorn) | MIT |
 | `forkwatch.svg` | Own app (Aervorn) | MIT |
+| `glypho.svg` | Own app (Aervorn) | MIT |
 | `hookbar.svg` | Own app (Aervorn) | MIT |
 | `labpanel.svg` | Own app (Aervorn) | MIT |
 | `navloom.svg` | Own app (Aervorn) | MIT |
