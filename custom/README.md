@@ -30,6 +30,7 @@ Only add icons you are allowed to redistribute: your own drawings, or icons unde
 
 | File | Source | License |
 | --- | --- | --- |
+| `cairn.svg` | Own app (Aervorn) | MIT |
 | `flux.svg` | Own app (Aervorn) | MIT |
 | `forkwatch.svg` | Own app (Aervorn) | MIT |
 | `glypho.svg` | Own app (Aervorn) | MIT |
