@@ -4,7 +4,7 @@
 Objectif unique : transformer UNE source déjà récupérée (voir fetch_sources.sh) en un pack Trilium.
 
 Usage : build_pack.py <source> <dossier_sources> <dossier_sortie> [<dossier_manifestes_précédents>]
-  source : selfhst | devicon | material | fluent | dashboard | simpleicons | flatcolor | fluentsystem | extra
+  source : selfhst | devicon | material | fluent | dashboard | simpleicons | flatcolor | fluentsystem | thesvg | extra
   dossier_manifestes_précédents : sortie de fetch_previous_manifests.sh. Chaque icône déjà publiée garde
     son point de code ; les nouvelles prennent les suivants. Sans lui, la numérotation part de U+F0000.
 
@@ -32,6 +32,7 @@ PACKS = {
     "simpleicons": {"prefix": "si", "title": "Simple Icons (brand colors)"},
     "flatcolor": {"prefix": "fc", "title": "Flat Color Icons"},
     "fluentsystem": {"prefix": "fs", "title": "Fluent UI System Icons (color)"},
+    "thesvg": {"prefix": "ts", "title": "theSVG (color)"},
     "extra": {"prefix": "ex", "title": "Extra Icons (color)"},
 }
 PUA_START = 0xF0000  # Supplementary Private Use Area-A (65 534 points de code)
@@ -188,6 +189,102 @@ def collect_fluentsystem(root: Path):
         yield slug(folder.name), svg, terms_of(meta.get("name", folder.name), slug(folder.name), meta.get("metaphor", []))
 
 
+# theSVG : seulement les licences qui permettent de redistribuer une police dérivée
+THESVG_LICENSES = {"CC0-1.0", "MIT", "Apache-2.0"}
+# logos de marque (dédoublonnés avec les autres packs) ; icônes Google Cloud, Kubernetes et drapeaux (gardées telles quelles)
+THESVG_BRAND_COLLECTIONS = {"brands", "community"}
+THESVG_OTHER_COLLECTIONS = {"gcp", "k8s", "flags"}
+PREVIOUS_KEYS: set[str] = set()  # clés de la release précédente, renseignées par main()
+
+
+def _bare(text: str) -> str:
+    """Nom réduit pour comparer deux sources : minuscules, lettres et chiffres seulement."""
+    return re.sub(r"[^a-z0-9]", "", str(text).lower())
+
+
+def _names_in_other_packs(root: Path) -> set[str]:
+    """Noms des icônes déjà fournies par selfh.st, Simple Icons, Dashboard Icons et Devicon
+    (listes récupérées par fetch_sources.sh dans <root>/_others)."""
+    others, names = root / "_others", set()
+    index = others / "selfhst-index.json"
+    if index.exists():
+        names |= {_bare(e["Reference"]) for e in json.loads(index.read_text()) if e.get("SVG") == "Yes"}
+    data = others / "simple-icons.json"
+    if data.exists():
+        names |= {_bare(e.get("slug") or _simpleicons_slug(e["title"])) for e in json.loads(data.read_text())}
+    listing = others / "dashboard-svg.txt"
+    if listing.exists():
+        names |= {_bare(re.sub(r"(-svg)?(-light|-dark)?$", "", Path(l).stem)) for l in listing.read_text().split()}
+    data = others / "devicon.json"
+    if data.exists():
+        names |= {_bare(e["name"]) for e in json.loads(data.read_text())}
+    return names - {""}
+
+
+def _latin(alias: str) -> bool:
+    """Garde les alias écrits en alphabet latin, sans codes (« 020 », « 0018a8 ») ni emoji."""
+    a = alias.strip()
+    return len(a) > 1 and all(ord(c) < 0x250 for c in a) and not re.fullmatch(r"[0-9a-f]{6}|\d+", a.lower())
+
+
+_COLOR_RE = re.compile(r"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b|\b(?:black|white)\b")
+
+
+def _readable_on_any_theme(src: Path, dst: Path) -> Path:
+    """Un logo d'une seule couleur presque noire ou presque blanche (ou sans couleur, donc noir par
+    défaut) disparaîtrait sur un thème sombre ou clair : comme pour Simple Icons, cette couleur devient
+    « currentColor » (couleur du texte du thème). Les logos multicolores restent tels quels."""
+    text = src.read_text()
+    if "gradient" in text.lower() or "<image" in text:
+        return src
+    colors = {c.lower() for c in _COLOR_RE.findall(text)}
+    def hex6(c: str) -> str:
+        c = {"black": "#000000", "white": "#ffffff"}.get(c, c)
+        c = c[1:]
+        return c[:6] if len(c) >= 6 else "".join(ch * 2 for ch in c[:3])  # #rgb(a) et #rrggbb(aa)
+    if len({hex6(c) for c in colors}) > 1:
+        return src
+    if colors:
+        lum = _luminance(hex6(next(iter(colors))))
+        if 0.04 <= lum <= 0.8:
+            return src
+        text = _COLOR_RE.sub("currentColor", text)
+    else:
+        root_tag = re.search(r"<svg\b[^>]*>", text)
+        if not root_tag or re.search(r"\sfill\s*=", root_tag.group(0)):
+            return src  # couleur déjà réglée sur la racine (currentColor, none…)
+        text = text.replace("<svg ", '<svg fill="currentColor" ', 1)
+    dst.parent.mkdir(exist_ok=True)
+    dst.write_text(text)
+    return dst
+
+
+def collect_thesvg(root: Path):
+    """theSVG (GLINCKER/thesvg) : logos de marque absents des autres packs, plus les icônes Google Cloud,
+    Kubernetes et les drapeaux. Licence de chaque icône lue dans icons.json : CC0, MIT ou Apache seulement.
+    Une icône déjà publiée dans ce pack y reste, même si un autre pack l'ajoute ensuite (sinon les notes
+    qui l'utilisent perdraient leur icône)."""
+    others = _names_in_other_packs(root)
+    for e in json.loads((root / "src" / "data" / "icons.json").read_text()):
+        collection = e.get("collection")
+        if e.get("license") not in THESVG_LICENSES:
+            continue
+        if collection not in THESVG_BRAND_COLLECTIONS | THESVG_OTHER_COLLECTIONS:
+            continue
+        name = slug(e["slug"])
+        aliases = [a for a in e.get("aliases", []) if _latin(a)]
+        if collection in THESVG_BRAND_COLLECTIONS and f"ts-{name}" not in PREVIOUS_KEYS \
+                and any(_bare(n) in others for n in [e["slug"], *aliases]):
+            continue
+        svg = root / "public" / e["variants"]["default"].lstrip("/")
+        if not svg.exists():
+            continue
+        svg = _readable_on_any_theme(svg, root / "_colored" / f"{name}.svg")
+        extra = ["flag"] if collection == "flags" else ["google cloud", "gcp"] if collection == "gcp" \
+            else ["kubernetes", "k8s"] if collection == "k8s" else []
+        yield name, svg, terms_of(e["title"], name, aliases, e.get("categories", []), extra)
+
+
 def collect_extra(root: Path):
     """Icônes ajoutées à la main dans le dossier custom/ du dépôt (nom du fichier = nom de l'icône).
     Mots-clés optionnels dans custom/terms.json : {"remarkable": ["reMarkable", "tablet", "e-ink"]}."""
@@ -200,7 +297,7 @@ def collect_extra(root: Path):
 
 COLLECTORS = {"selfhst": collect_selfhst, "devicon": collect_devicon, "material": collect_material, "fluent": collect_fluent,
               "dashboard": collect_dashboard, "simpleicons": collect_simpleicons, "flatcolor": collect_flatcolor,
-              "fluentsystem": collect_fluentsystem, "extra": collect_extra}
+              "fluentsystem": collect_fluentsystem, "thesvg": collect_thesvg, "extra": collect_extra}
 
 
 # ---------- Nettoyage : rattrape des SVG que picosvg refuse tels quels ----------
@@ -267,9 +364,10 @@ def normalize_svg(args: tuple[str, str]) -> str:
             if decls:
                 own = el.get("style")
                 el.set("style", ";".join(decls + ([own] if own else [])))
-            # picosvg ne lit pas les unités (« stroke-width: 7.5px ») ni « transparent »
+            # picosvg ne lit pas les unités (« stroke-width: 7.5px », « 1pt ») ni « transparent »
             for attr, value in list(el.attrib.items()):
                 fixed = re.sub(r"(\d)px\b", r"\1", value)
+                fixed = re.sub(r"(\d+(?:\.\d+)?)pt\b", lambda m: f"{float(m.group(1)) * 4 / 3:g}", fixed)  # 1pt = 4/3 px
                 fixed = re.sub(r"\btransparent\b", "none", fixed)
                 if fixed != value:
                     el.set(attr, fixed)
@@ -367,6 +465,7 @@ def main() -> None:
     source, src_root, out_root = sys.argv[1], Path(sys.argv[2]) / sys.argv[1], Path(sys.argv[3])
     prefix = PACKS[source]["prefix"]
     previous = previous_codepoints(Path(sys.argv[4]) / f"{prefix}.manifest.json" if len(sys.argv) == 5 else None)
+    PREVIOUS_KEYS.update(previous)
     out = out_root / source
     out.mkdir(parents=True, exist_ok=True)
 

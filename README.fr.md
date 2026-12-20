@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.png" alt="Trilium Color Icon Packs : plus de 11 000 icônes en couleur pour Trilium Notes"></p>
+<p align="center"><img src="docs/banner.png" alt="Trilium Color Icon Packs : plus de 12 000 icônes en couleur pour Trilium Notes"></p>
 
 <p align="center">
   <a href="https://github.com/Aervorn/Trilium_Color-Icon-Packs/releases/latest"><img src="https://img.shields.io/github/v/release/Aervorn/Trilium_Color-Icon-Packs?label=derni%C3%A8re%20release&color=2ea44f" alt="Dernière release"></a>
@@ -8,23 +8,24 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Français</b></p>
 
-Packs d'icônes **en couleur** pour [Trilium Notes](https://github.com/TriliumNext/Trilium) (v0.102 ou plus), compilés chaque mois à partir de huit collections libres (plus un pack perso facultatif) : **plus de 11 300 icônes** pour les applications auto-hébergées, marques, langages de programmation, types de fichiers, actions et concepts du quotidien.
+Packs d'icônes **en couleur** pour [Trilium Notes](https://github.com/TriliumNext/Trilium) (v0.102 ou plus), compilés chaque mois à partir de neuf collections libres (plus un pack perso facultatif) : **plus de 12 500 icônes** pour les applications auto-hébergées, marques, langages de programmation, types de fichiers, actions et concepts du quotidien.
 
 <p align="center"><img src="docs/install/04-result.png" width="720" alt="Notes avec des icônes des packs dans l'arbre de Trilium"></p>
 
 | Pack | Préfixe | Source | Contenu | Icônes* | Taille* | Licence |
 | --- | --- | --- | --- | --- | --- | --- |
-| selfh.st Icons | `sh` | [selfhst/icons](https://github.com/selfhst/icons) | Logos d'applications auto-hébergées et de services en ligne (Docker, Proxmox, Home Assistant, Plex, Nextcloud…) | 2 560 | 940 Ko | CC BY 4.0 |
-| Devicon | `dev` | [devicons/devicon](https://github.com/devicons/devicon) | Langages, frameworks, outils de développement (Python, Git, Kubernetes, PostgreSQL…) | 642 | 334 Ko | MIT |
-| Material Icon Theme | `mat` | [material-extensions/vscode-material-icon-theme](https://github.com/material-extensions/vscode-material-icon-theme) | Types de fichiers et dossiers, termes techniques (JSON, YAML, journaux, certificats, réglages…) | 910 | 120 Ko | MIT |
+| selfh.st Icons | `sh` | [selfhst/icons](https://github.com/selfhst/icons) | Logos d'applications auto-hébergées et de services en ligne (Docker, Proxmox, Home Assistant, Plex, Nextcloud…) | 2 649 | 969 Ko | CC BY 4.0 |
+| Devicon | `dev` | [devicons/devicon](https://github.com/devicons/devicon) | Langages, frameworks, outils de développement (Python, Git, Kubernetes, PostgreSQL…) | 642 | 335 Ko | MIT |
+| Material Icon Theme | `mat` | [material-extensions/vscode-material-icon-theme](https://github.com/material-extensions/vscode-material-icon-theme) | Types de fichiers et dossiers, termes techniques (JSON, YAML, journaux, certificats, réglages…) | 911 | 120 Ko | MIT |
 | Fluent Emoji | `fl` | [microsoft/fluentui-emoji](https://github.com/microsoft/fluentui-emoji) (style « Color ») | Actions et concepts (fusée, engrenage, cadenas, calendrier, alerte, coche…) | 1 568 | 1,4 Mo | MIT |
-| Dashboard Icons | `di` | [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) | Autres applications auto-hébergées, matériel et services, **uniquement ceux absents de selfh.st** (Synology DSM, TrueNAS, Dockhand…) | 1 710 | 1,3 Mo | Apache 2.0 |
-| Simple Icons | `si` | [simple-icons/simple-icons](https://github.com/simple-icons/simple-icons) | Logos de marques dans leur couleur officielle : constructeurs auto, navigateurs, banques, matériel, sites web (Renault, Firefox, Intel…) | 3 471 | 798 Ko | CC0 1.0 |
+| Dashboard Icons | `di` | [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) | Autres applications auto-hébergées, matériel et services, **uniquement ceux absents de selfh.st** (Synology DSM, TrueNAS, Dockhand…) | 1 745 | 1,3 Mo | Apache 2.0 |
+| Simple Icons | `si` | [simple-icons/simple-icons](https://github.com/simple-icons/simple-icons) | Logos de marques dans leur couleur officielle : constructeurs auto, navigateurs, banques, matériel, sites web (Renault, Firefox, Intel…) | 3 477 | 799 Ko | CC0 1.0 |
 | Flat Color Icons | `fc` | [icons8/flat-color-icons](https://github.com/icons8/flat-color-icons) | Icônes plates génériques : bureau, finance, graphiques, appareils (réglages, histogramme, virement…) | 329 | 40 Ko | MIT |
 | Fluent UI System Icons | `fs` | [microsoft/fluentui-system-icons](https://github.com/microsoft/fluentui-system-icons) (variantes `_color`) | Symboles d'interface en couleur (bouclier, calendrier, bâtiment, robot, alerte…) | 199 | 38 Ko | MIT |
-| Extra Icons | `ex` | dossier [`custom/`](custom/) de ce dépôt | Icônes ajoutées à la main pour ce qu'aucune collection ne fournit. Vide par défaut : le pack n'existe que si le dossier contient des icônes | – | – | selon l'icône |
+| theSVG | `ts` | [GLINCKER/thesvg](https://github.com/GLINCKER/thesvg) | Logos de marques **absents des packs ci-dessus** (Affinity, Anker, AstraZeneca, Lego, M&M's…), icônes Google Cloud et Kubernetes, drapeaux. Seulement les icônes sous CC0, MIT ou Apache 2.0 | 1 001 | 723 Ko | selon l'icône (CC0, MIT, Apache 2.0) |
+| Extra Icons | `ex` | dossier [`custom/`](custom/) de ce dépôt | Icônes ajoutées à la main pour ce qu'aucune collection ne fournit. Vide par défaut : le pack n'existe que si le dossier contient des icônes | 14 (ce dépôt) | 49 Ko | selon l'icône |
 
-\* Release de novembre 2026. Les chiffres suivent les sources et changent d'une release à l'autre.
+\* Release de décembre 2026 (`2026.12.17-24`, theSVG : build local du 20/12). Les chiffres suivent les sources et changent d'une release à l'autre.
 
 <a id="sommaire"></a>
 
@@ -111,7 +112,7 @@ Chaque release contient deux archives Trilium. En choisir une :
 
   <img src="docs/install/02-import-dialog.png" width="520" alt="Fenêtre d'import avec Importation sécurisée décochée">
 
-**4. Lancer le script une fois.** Ouvrir *Color Icon Packs → Update color icon packs (script)* et cliquer sur **▶ Exécuter le script** en haut à droite (ou **Ctrl+Entrée**), là aussi dans l'**interface web du serveur**. Après quelques secondes, les huit packs apparaissent dans le dossier, et un message en bas liste ce qui a été installé.
+**4. Lancer le script une fois.** Ouvrir *Color Icon Packs → Update color icon packs (script)* et cliquer sur **▶ Exécuter le script** en haut à droite (ou **Ctrl+Entrée**), là aussi dans l'**interface web du serveur**. Après quelques secondes, les neuf packs (dix avec Extra Icons) apparaissent dans le dossier, et un message en bas liste ce qui a été installé.
 
 <img src="docs/install/03-run-script.png" width="760" alt="Le script de mise à jour après sa première exécution, avec les packs créés dans le dossier">
 
@@ -139,7 +140,7 @@ Pour ne garder que certains packs, supprimer les notes des autres. Pour mettre �
 
 La procédure standard de Trilium (voir *Creating an icon pack* dans l'aide intégrée), utile pour un pack compilé soi-même.
 
-1. Ouvrir la [dernière release](https://github.com/Aervorn/Trilium_Color-Icon-Packs/releases/latest) et télécharger, pour chaque pack voulu, `<préfixe>.manifest.json` et `<préfixe>.woff2` (préfixes : `sh`, `dev`, `mat`, `fl`, `di`, `si`, `fc`, `fs`, et `ex` s'il existe).
+1. Ouvrir la [dernière release](https://github.com/Aervorn/Trilium_Color-Icon-Packs/releases/latest) et télécharger, pour chaque pack voulu, `<préfixe>.manifest.json` et `<préfixe>.woff2` (préfixes : `sh`, `dev`, `mat`, `fl`, `di`, `si`, `fc`, `fs`, `ts`, et `ex` s'il existe).
 2. Dans Trilium, créer une note de type **Code**, langage **JSON**, avec le nom du pack comme titre (par exemple `Fluent Emoji (color)`). Ce titre s'affiche dans le filtre du sélecteur d'icônes.
 3. Coller le contenu de `<préfixe>.manifest.json` dans la note.
 4. Ouvrir les **pièces jointes** de la note et y envoyer `<préfixe>.woff2`. Vérifier que la pièce jointe a le type MIME `font/woff2` et le rôle `file`.
@@ -154,7 +155,7 @@ Pour mettre un pack à jour plus tard : remplacer le contenu de la note par le n
 
 <img src="docs/install/05-icon-picker.png" width="640" alt="Sélecteur d'icônes : recherche de proxmox, avec des icônes de plusieurs packs">
 
-- **Sélecteur d'icônes :** cliquer sur l'icône d'une note → taper un mot dans la recherche. Le bouton **filtre** à côté de la recherche n'affiche qu'un pack. Chaque icône se trouve par son nom et par les mots-clés de sa source (catégories et tags de selfh.st, tags et noms alternatifs de Devicon, mots-clés de Fluent Emoji, alias et catégories de Dashboard Icons, noms et alias de marques de Simple Icons, métaphores de Fluent UI System Icons). Les mots-clés sont en anglais, la recherche ne tient pas compte des majuscules (voir la remarque ci-dessous).
+- **Sélecteur d'icônes :** cliquer sur l'icône d'une note → taper un mot dans la recherche. Le bouton **filtre** à côté de la recherche n'affiche qu'un pack. Chaque icône se trouve par son nom et par les mots-clés de sa source (catégories et tags de selfh.st, tags et noms alternatifs de Devicon, mots-clés de Fluent Emoji, alias et catégories de Dashboard Icons, noms et alias de marques de Simple Icons, métaphores de Fluent UI System Icons, alias et catégories de theSVG). Les mots-clés sont en anglais, la recherche ne tient pas compte des majuscules (voir la remarque ci-dessous).
 - **Par label :** `#iconClass="<préfixe> <préfixe>-<nom>"`, par exemple :
   ```
   #iconClass="sh sh-docker"
@@ -180,6 +181,7 @@ Pour mettre un pack à jour plus tard : remplacer le contenu de la note par le n
   | `si` | `si-` + le slug Simple Icons (nom de la marque, minuscules, lettres et chiffres uniquement) | `si-renault`, `si-googlechrome`, `si-nvidia` |
   | `fc` | `fc-` + le nom du fichier Flat Color Icons, `_` remplacés par `-` | `fc-settings`, `fc-bar-chart`, `fc-money-transfer` |
   | `fs` | `fs-` + le nom Fluent UI System Icons, sans taille ni suffixe `_color`, `_` remplacés par `-` | `fs-shield`, `fs-calendar`, `fs-building-home` |
+  | `ts` | `ts-` + le slug theSVG (drapeaux : `flag-` + code du pays ; Google Cloud : `gcp-` ; Kubernetes : `k8s-`) | `ts-lego`, `ts-flag-fr`, `ts-gcp-bigquery`, `ts-k8s-pod` |
   | `ex` | `ex-` + le nom du fichier SVG dans `custom/` | `ex-remarkable` |
 
   La liste complète d'un pack est son manifeste (`<préfixe>.manifest.json` dans la release). Les noms ne dépendent que des sources : une icône garde son nom d'une release à l'autre. Une icône supprimée ou renommée par sa source disparaît, et les notes qui l'utilisaient n'ont plus d'icône.
@@ -291,7 +293,7 @@ Compiler un pack sur sa machine (Python 3.11 ou plus) :
 
 ```bash
 pip install -r requirements.txt
-bash scripts/fetch_sources.sh src material      # ou : selfhst devicon fluent dashboard simpleicons flatcolor fluentsystem extra (sans argument = toutes)
+bash scripts/fetch_sources.sh src material      # ou : selfhst devicon fluent dashboard simpleicons flatcolor fluentsystem thesvg extra (sans argument = toutes)
 python scripts/build_pack.py material src out   # out/material/ : mat.woff2, manifest.json, skipped.txt, pack.json
 ```
 
@@ -317,10 +319,11 @@ Le code de ce dépôt est sous [licence MIT](LICENSE). Les icônes appartiennent
 - **Simple Icons** : [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - **Flat Color Icons** : © Icons8, MIT (ou Good Boy License).
 - **Fluent UI System Icons** : © Microsoft Corporation, MIT.
+- **theSVG** : © thesvg.org et contributeurs, MIT pour la bibliothèque ; chaque icône garde la licence indiquée dans son entrée de `icons.json`, et seules les icônes sous CC0 1.0, MIT ou Apache 2.0 sont incluses.
 - **Extra Icons** : voir le tableau des licences dans [`custom/README.md`](custom/README.md).
 - **Ce README :** icônes des chapitres tirées de Fluent Emoji (© Microsoft Corporation, MIT) ; la bannière et les captures d'écran montrent des icônes des packs ci-dessus.
 
 > [!NOTE]
-> **Les logos sont des marques.** Les logos de marques de ces packs (selfh.st, Dashboard Icons, Simple Icons, Devicon…) appartiennent à leurs détenteurs, et leur usage peut être encadré par leurs chartes. Les licences ci-dessus couvrent les dessins, pas les marques.
+> **Les logos sont des marques.** Les logos de marques de ces packs (selfh.st, Dashboard Icons, Simple Icons, theSVG, Devicon…) appartiennent à leurs détenteurs, et leur usage peut être encadré par leurs chartes. Les licences ci-dessus couvrent les dessins, pas les marques.
 
 Les logos de marques restent la propriété de leurs détenteurs. Ce projet n'est affilié ni à TriliumNext ni aux auteurs des collections d'icônes.

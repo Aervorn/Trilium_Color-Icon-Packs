@@ -88,7 +88,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source: [selfhst, devicon, material, fluent, dashboard, simpleicons, flatcolor, fluentsystem, extra]
+        source: [selfhst, devicon, material, fluent, dashboard, simpleicons, flatcolor, fluentsystem, thesvg, extra]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

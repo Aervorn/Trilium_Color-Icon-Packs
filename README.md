@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.png" alt="Trilium Color Icon Packs: 11,000+ full-color icons for Trilium Notes"></p>
+<p align="center"><img src="docs/banner.png" alt="Trilium Color Icon Packs: 12,000+ full-color icons for Trilium Notes"></p>
 
 <p align="center">
   <a href="https://github.com/Aervorn/Trilium_Color-Icon-Packs/releases/latest"><img src="https://img.shields.io/github/v/release/Aervorn/Trilium_Color-Icon-Packs?label=latest%20release&color=2ea44f" alt="Latest release"></a>
@@ -8,23 +8,24 @@
 
 <p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
 
-**Full-color** icon packs for [Trilium Notes](https://github.com/TriliumNext/Trilium) (v0.102 or later), built every month from eight open-source icon collections (plus an optional pack of your own): **11,300+ icons** for self-hosted apps, brands, programming languages, file types, actions and everyday concepts.
+**Full-color** icon packs for [Trilium Notes](https://github.com/TriliumNext/Trilium) (v0.102 or later), built every month from nine open-source icon collections (plus an optional pack of your own): **12,500+ icons** for self-hosted apps, brands, programming languages, file types, actions and everyday concepts.
 
 <p align="center"><img src="docs/install/04-result.png" width="720" alt="Notes with icons from the packs in the Trilium note tree"></p>
 
 | Pack | Prefix | Source | What's inside | Icons* | Font size* | License |
 | --- | --- | --- | --- | --- | --- | --- |
-| selfh.st Icons | `sh` | [selfhst/icons](https://github.com/selfhst/icons) | Logos of self-hosted apps and online services (Docker, Proxmox, Home Assistant, Plex, Nextcloud…) | 2,560 | 940 KB | CC BY 4.0 |
-| Devicon | `dev` | [devicons/devicon](https://github.com/devicons/devicon) | Programming languages, frameworks, dev tools (Python, Git, Kubernetes, PostgreSQL…) | 642 | 334 KB | MIT |
-| Material Icon Theme | `mat` | [material-extensions/vscode-material-icon-theme](https://github.com/material-extensions/vscode-material-icon-theme) | File types and folders, technical terms (JSON, YAML, logs, certificates, settings…) | 910 | 120 KB | MIT |
+| selfh.st Icons | `sh` | [selfhst/icons](https://github.com/selfhst/icons) | Logos of self-hosted apps and online services (Docker, Proxmox, Home Assistant, Plex, Nextcloud…) | 2,649 | 969 KB | CC BY 4.0 |
+| Devicon | `dev` | [devicons/devicon](https://github.com/devicons/devicon) | Programming languages, frameworks, dev tools (Python, Git, Kubernetes, PostgreSQL…) | 642 | 335 KB | MIT |
+| Material Icon Theme | `mat` | [material-extensions/vscode-material-icon-theme](https://github.com/material-extensions/vscode-material-icon-theme) | File types and folders, technical terms (JSON, YAML, logs, certificates, settings…) | 911 | 120 KB | MIT |
 | Fluent Emoji | `fl` | [microsoft/fluentui-emoji](https://github.com/microsoft/fluentui-emoji) ("Color" style) | Actions and concepts (rocket, gear, lock, calendar, warning, check mark…) | 1,568 | 1.4 MB | MIT |
-| Dashboard Icons | `di` | [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) | More self-hosted apps, hardware and services, **only those missing from selfh.st** (Synology DSM, TrueNAS, Dockhand…) | 1,710 | 1.3 MB | Apache 2.0 |
-| Simple Icons | `si` | [simple-icons/simple-icons](https://github.com/simple-icons/simple-icons) | Brand logos in their brand color: car makers, browsers, banks, hardware, websites (Renault, Firefox, Intel…) | 3,471 | 798 KB | CC0 1.0 |
+| Dashboard Icons | `di` | [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) | More self-hosted apps, hardware and services, **only those missing from selfh.st** (Synology DSM, TrueNAS, Dockhand…) | 1,745 | 1.3 MB | Apache 2.0 |
+| Simple Icons | `si` | [simple-icons/simple-icons](https://github.com/simple-icons/simple-icons) | Brand logos in their brand color: car makers, browsers, banks, hardware, websites (Renault, Firefox, Intel…) | 3,477 | 799 KB | CC0 1.0 |
 | Flat Color Icons | `fc` | [icons8/flat-color-icons](https://github.com/icons8/flat-color-icons) | Generic flat icons: office, business, charts, devices (settings, bar chart, money transfer…) | 329 | 40 KB | MIT |
 | Fluent UI System Icons | `fs` | [microsoft/fluentui-system-icons](https://github.com/microsoft/fluentui-system-icons) (`_color` variants) | Colored UI symbols (shield, calendar, building, bot, alert…) | 199 | 38 KB | MIT |
-| Extra Icons | `ex` | [`custom/`](custom/) folder of this repository | Icons added by hand for what no collection provides. Empty by default: the pack only exists when the folder has icons | – | – | per icon |
+| theSVG | `ts` | [GLINCKER/thesvg](https://github.com/GLINCKER/thesvg) | Brand logos **missing from the packs above** (Affinity, Anker, AstraZeneca, Lego, M&M's…), Google Cloud and Kubernetes icons, country flags. Only icons under CC0, MIT or Apache 2.0 | 1,001 | 723 KB | per icon (CC0, MIT, Apache 2.0) |
+| Extra Icons | `ex` | [`custom/`](custom/) folder of this repository | Icons added by hand for what no collection provides. Empty by default: the pack only exists when the folder has icons | 14 (this repository) | 49 KB | per icon |
 
-\* Release of November 2026. The numbers follow the sources and change from one release to the next.
+\* Release of December 2026 (`2026.12.17-24`; theSVG: local build of December 20). The numbers follow the sources and change from one release to the next.
 
 <a id="contents"></a>
 
@@ -111,7 +112,7 @@ Each release comes with two Trilium archives. Pick one:
 
   <img src="docs/install/02-import-dialog.png" width="520" alt="Import dialog with Safe import unchecked">
 
-**4. Run the script once.** Open *Color Icon Packs → Update color icon packs (script)* and click **▶ Execute script** at the top right (or press **Ctrl+Enter**), in the **web interface of the server** too. After a few seconds the eight packs appear in the folder, and a message at the bottom lists what was installed.
+**4. Run the script once.** Open *Color Icon Packs → Update color icon packs (script)* and click **▶ Execute script** at the top right (or press **Ctrl+Enter**), in the **web interface of the server** too. After a few seconds the nine packs (ten with Extra Icons) appear in the folder, and a message at the bottom lists what was installed.
 
 <img src="docs/install/03-run-script.png" width="760" alt="The update script after its first run, with the packs created in the folder">
 
@@ -137,7 +138,7 @@ To keep only some packs, delete the notes of the others. To update, delete the *
 
 The standard Trilium procedure (see *Creating an icon pack* in Trilium's built-in help), useful for a pack of your own build.
 
-1. Open the [latest release](https://github.com/Aervorn/Trilium_Color-Icon-Packs/releases/latest) and download, for each pack you want, `<prefix>.manifest.json` and `<prefix>.woff2` (prefixes: `sh`, `dev`, `mat`, `fl`, `di`, `si`, `fc`, `fs`, and `ex` when it exists).
+1. Open the [latest release](https://github.com/Aervorn/Trilium_Color-Icon-Packs/releases/latest) and download, for each pack you want, `<prefix>.manifest.json` and `<prefix>.woff2` (prefixes: `sh`, `dev`, `mat`, `fl`, `di`, `si`, `fc`, `fs`, `ts`, and `ex` when it exists).
 2. In Trilium, create a note of type **Code**, language **JSON**, and give it the pack name as title (for example `Fluent Emoji (color)`). The title is shown in the icon picker filter.
 3. Paste the content of `<prefix>.manifest.json` into the note.
 4. Open the note's **Attachments** and upload `<prefix>.woff2`. Check that the attachment has the MIME type `font/woff2` and the role `file`.
@@ -152,7 +153,7 @@ To update a pack later: replace the note content with the new manifest and the a
 
 <img src="docs/install/05-icon-picker.png" width="640" alt="Icon picker searching for proxmox, with icons from several packs">
 
-- **Icon picker:** click a note's icon → type a word in the search box. Use the **filter** button next to the search box to show a single pack. Each icon can be found by its name and by the keywords of its source (selfh.st categories and tags, Devicon tags and alternative names, Fluent Emoji keywords, Dashboard Icons aliases and categories, Simple Icons brand names and aliases, Fluent UI System Icons metaphors). The search is not case-sensitive (see the note below).
+- **Icon picker:** click a note's icon → type a word in the search box. Use the **filter** button next to the search box to show a single pack. Each icon can be found by its name and by the keywords of its source (selfh.st categories and tags, Devicon tags and alternative names, Fluent Emoji keywords, Dashboard Icons aliases and categories, Simple Icons brand names and aliases, Fluent UI System Icons metaphors, theSVG aliases and categories). The search is not case-sensitive (see the note below).
 - **By label:** set `#iconClass="<prefix> <prefix>-<name>"`, for example:
   ```
   #iconClass="sh sh-docker"
@@ -178,6 +179,7 @@ To update a pack later: replace the note content with the new manifest and the a
   | `si` | `si-` + the Simple Icons slug (brand name, lowercase, letters and digits only) | `si-renault`, `si-googlechrome`, `si-nvidia` |
   | `fc` | `fc-` + the Flat Color Icons file name, `_` replaced by `-` | `fc-settings`, `fc-bar-chart`, `fc-money-transfer` |
   | `fs` | `fs-` + the Fluent UI System Icons name, without size and `_color` suffix, `_` replaced by `-` | `fs-shield`, `fs-calendar`, `fs-building-home` |
+  | `ts` | `ts-` + the theSVG slug (flags: `flag-` + country code; Google Cloud: `gcp-`; Kubernetes: `k8s-`) | `ts-lego`, `ts-flag-fr`, `ts-gcp-bigquery`, `ts-k8s-pod` |
   | `ex` | `ex-` + the SVG file name in `custom/` | `ex-remarkable` |
 
   The full list of a pack is its manifest (`<prefix>.manifest.json` in the release). Names only depend on the sources, so an icon keeps its name from one release to the next. An icon that a source deletes or renames disappears, and the notes using it show no icon.
@@ -289,7 +291,7 @@ Build one pack on your machine (Python 3.11+):
 
 ```bash
 pip install -r requirements.txt
-bash scripts/fetch_sources.sh src material      # or: selfhst devicon fluent dashboard simpleicons flatcolor fluentsystem extra (no argument = all)
+bash scripts/fetch_sources.sh src material      # or: selfhst devicon fluent dashboard simpleicons flatcolor fluentsystem thesvg extra (no argument = all)
 python scripts/build_pack.py material src out   # out/material/: mat.woff2, manifest.json, skipped.txt, pack.json
 ```
 
@@ -316,10 +318,11 @@ The code of this repository is under the [MIT License](LICENSE). The icons belon
 - **Simple Icons**: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - **Flat Color Icons**: © Icons8, MIT (or the Good Boy License).
 - **Fluent UI System Icons**: © Microsoft Corporation, MIT.
+- **theSVG**: © thesvg.org and contributors, MIT for the library; each icon keeps the license recorded in its `icons.json` entry, and only icons under CC0 1.0, MIT or Apache 2.0 are included.
 - **Extra Icons**: see the licenses table in [`custom/README.md`](custom/README.md).
 - **This README:** chapter icons from Fluent Emoji (© Microsoft Corporation, MIT); the banner and screenshots show icons of the packs above.
 
 > [!NOTE]
-> **Logos are trademarks.** The brand logos of these packs (selfh.st, Dashboard Icons, Simple Icons, Devicon…) belong to their owners, and their use may be restricted by brand guidelines. The licenses above cover the drawings, not the trademarks.
+> **Logos are trademarks.** The brand logos of these packs (selfh.st, Dashboard Icons, Simple Icons, theSVG, Devicon…) belong to their owners, and their use may be restricted by brand guidelines. The licenses above cover the drawings, not the trademarks.
 
 Brand logos remain the property of their respective owners. This project is not affiliated with TriliumNext or with the authors of the icon collections.

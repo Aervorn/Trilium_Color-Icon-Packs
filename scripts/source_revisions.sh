@@ -12,11 +12,12 @@ declare -A repos=(
   [simpleicons]=simple-icons/simple-icons
   [flatcolor]=icons8/flat-color-icons
   [fluentsystem]=microsoft/fluentui-system-icons
+  [thesvg]=GLINCKER/thesvg
 )
 
 first=1
 printf '{'
-for s in selfhst devicon material fluent dashboard simpleicons flatcolor fluentsystem; do
+for s in selfhst devicon material fluent dashboard simpleicons flatcolor fluentsystem thesvg; do
   sha=$(git ls-remote "https://github.com/${repos[$s]}.git" HEAD | head -1 | cut -f1)
   [[ -n "$sha" ]] || { echo "Impossible de lire $s" >&2; exit 1; }
   ((first)) || printf ','
